@@ -4,6 +4,9 @@ import cors from "cors";
 import helmet from "helmet";
 
 import authRoutes from "./routes/auth.routes";
+import categoryRoutes from "./routes/category.routes";
+import listingRoutes from "./routes/listing.routes";
+import favoriteRoutes from "./routes/favorite.routes";
 
 const app = express();
 
@@ -25,6 +28,9 @@ app.get("/api/health", (req, res) => {
 });
 
 app.use("/api/auth", authRoutes);
+app.use("/api/categories", categoryRoutes);
+app.use("/api/listings", listingRoutes);
+app.use("/api/favorites", favoriteRoutes);
 
 const PORT = process.env.PORT || 3001;
 
